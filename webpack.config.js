@@ -36,5 +36,9 @@ module.exports = {
     new HtmlWebpackPlugin({
       template: 'src/index.ejs',
     }),
-  ]
+  ],
+
+  output: {
+    publicPath: '/',
+  },
 }
