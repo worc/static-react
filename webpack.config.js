@@ -1,4 +1,5 @@
 const HtmlWebpackPlugin = require('html-webpack-plugin')
+const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin
 const path = require('path')
 
 const NODE_ENV = process.env.NODE_ENV
@@ -35,6 +36,12 @@ module.exports = {
   plugins: [
     new HtmlWebpackPlugin({
       template: 'src/index.ejs',
+    }),
+    new BundleAnalyzerPlugin({
+      logLevel: 'error',
+      analyzerMode: 'static',
+      reportFilename: path.join(__dirname, `.bundle_analysis.html`),
+      openAnalyzer: false,
     }),
   ],
 
