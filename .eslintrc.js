@@ -69,6 +69,6 @@ module.exports = {
     'semi': ['error', 'never'],
     'space-before-function-paren': ['error', 'always'],
     'yield-star-spacing': ['error', 'both'],
-    'yoda': ['error', 'always'],
+    'yoda': ['error', 'never'],
   }
 }
