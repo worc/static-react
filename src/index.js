@@ -2,6 +2,7 @@ import React from 'react'
 import { render } from 'react-dom'
 // import { HashRouter, Switch, Route, Redirect } from 'react-router-dom'
 import { createGlobalStyle } from 'styled-components'
+import Header from './Header'
 
 const GlobalStyle = createGlobalStyle`
     #app {
@@ -20,7 +21,7 @@ const GlobalStyle = createGlobalStyle`
 render(
   <React.Fragment>
     <GlobalStyle/>
-    <h1>hello world</h1>
+    <Header/>
   </React.Fragment>
   , document.getElementById('app')
 )
