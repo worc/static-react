@@ -1,0 +1,50 @@
+/* global require module __dirname */
+// const webpack = require('webpack')
+const path = require('path')
+
+const HtmlWebpackPlugin = require('html-webpack-plugin')
+const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin
+
+module.exports = {
+  entry: [
+    './src/index.js',
+  ],
+
+  output: {
+    filename: 'bundle.[contenthash].js',
+    path: path.resolve(__dirname, 'dist'),
+  },
+
+  module: {
+    rules: [
+      {
+        test: /\.js$/,
+        exclude: /node_modules/,
+        use: {
+          loader: 'babel-loader',
+          options: {
+            presets: [ '@babel/preset-env', '@babel/preset-react' ],
+          },
+        },
+      },
+    ],
+  },
+
+  devServer: {
+    'static': {
+      directory: '.dist/',
+    },
+  },
+
+  plugins: [
+    new HtmlWebpackPlugin({
+      template: 'src/index.ejs',
+    }),
+    new BundleAnalyzerPlugin({
+      logLevel: 'error',
+      analyzerMode: 'static',
+      reportFilename: path.join(__dirname, '.bundle_analysis.html'),
+      openAnalyzer: false,
+    }),
+  ],
+}
