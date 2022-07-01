@@ -7,7 +7,7 @@ const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPl
 
 module.exports = {
   entry: [
-    './src/index.js',
+    './src/index.tsx',
   ],
 
   output: {
@@ -26,6 +26,11 @@ module.exports = {
             presets: [ '@babel/preset-env', '@babel/preset-react' ],
           },
         },
+      },
+      {
+        test: /\.tsx?$/,
+        use: 'ts-loader',
+        exclude: /node_modules/,
       },
     ],
   },
