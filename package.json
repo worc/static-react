@@ -1,8 +1,6 @@
 {
   "name": "",
   "description": "",
-  "browser": "",
-  "main": "",
   "scripts": {
     "build": "cross-env NODE_ENV=production webpack",
     "start": "cross-env NODE_ENV=development webpack-dev-server --hot --inline --config webpack.config.js",
@@ -12,10 +10,10 @@
   "author": "worc <curtis.s.mcallister@gmail.com>",
   "license": "ISC",
   "dependencies": {
-    "@babel/cli": "^7.8.3",
-    "@babel/core": "^7.8.3",
-    "@babel/preset-env": "^7.8.3",
-    "@babel/preset-react": "^7.8.3",
+    "@babel/cli": "^7.18.6",
+    "@babel/core": "^7.18.6",
+    "@babel/preset-env": "^7.18.6",
+    "@babel/preset-react": "^7.18.6",
     "@storybook/react": "^5.3.2",
     "axios": "^0.18.1",
     "babel-loader": "^8.0.6",
