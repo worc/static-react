@@ -15,6 +15,10 @@ module.exports = {
     path: path.resolve(__dirname, 'dist'),
   },
 
+  resolve: {
+    extensions: [ '.ts', '.js', '.tsx', '.jsx'],
+  },
+
   module: {
     rules: [
       {
